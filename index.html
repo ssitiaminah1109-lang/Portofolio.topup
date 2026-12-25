@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CONTOH PENGERJAAN - Top Up Game Termurah</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a1a;
+  --bg2:#12122a;
+  --card:#1a1a3e;
+  --border:#2a2a5e;
+  --cyan:#00f0ff;
+  --magenta:#ff006e;
+  --yellow:#ffd700;
+  --text:#e0e0ff;
+  --text2:#8888aa;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(0,240,255,.08) 0%,transparent 50%),
+    radial-gradient(circle at 80% 80%,rgba(255,0,110,.08) 0%,transparent 50%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,240,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+header{
+  background:rgba(10,10,26,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--cyan);
+  padding:15px 4%;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 0 20px rgba(0,240,255,.3);
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1em;color:#000;
+  box-shadow:0 0 15px var(--cyan);
+}
+.logo-text{font-family:'Orbitron',sans-serif;font-weight:700;font-size:1em;color:var(--cyan);letter-spacing:2px;text-shadow:0 0 10px var(--cyan)}
+.nav-desktop{display:none;gap:8px}
+.nav-desktop a{
+  color:var(--text);text-decoration:none;font-weight:600;font-size:.9em;
+  padding:8px 16px;border:1px solid var(--border);border-radius:4px;
+  transition:.3s;letter-spacing:1px;
+}
+.nav-desktop a:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,240,255,.3)}
+.hamburger{font-size:1.8em;color:var(--cyan);cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cyan);border-radius:4px}
+.mobile-menu{position:fixed;top:0;right:-100%;width:85%;max-width:320px;height:100vh;background:var(--bg2);border-left:2px solid var(--cyan);padding:80px 25px 30px;transition:right .4s ease;z-index:200;box-shadow:-5px 0 30px rgba(0,240,255,.2)}
+.mobile-menu.open{right:0}
+.mobile-menu a{display:block;color:var(--text);text-decoration:none;padding:14px 18px;margin:8px 0;border:1px solid var(--border);border-left:3px solid var(--cyan);font-weight:600;letter-spacing:1px;transition:.3s}
+.mobile-menu a:active{background:rgba(0,240,255,.1)}
+.close-menu{position:absolute;top:20px;right:20px;font-size:1.8em;color:var(--cyan);cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cyan)}
+.menu-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:150}
+.menu-overlay.active{display:block}
+
+.banner{
+  margin:20px 4%;padding:40px 25px;
+  background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(255,0,110,.1));
+  border:2px solid var(--cyan);border-radius:8px;
+  position:relative;overflow:hidden;z-index:1;
+  box-shadow:0 0 30px rgba(0,240,255,.2),inset 0 0 30px rgba(0,240,255,.05);
+}
+.banner::before{
+  content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;
+  background:radial-gradient(circle,var(--magenta) 0%,transparent 70%);
+  opacity:.3;filter:blur(40px);
+}
+.banner h1{
+  font-family:'Orbitron',sans-serif;font-size:1.8em;font-weight:900;
+  line-height:1.1;margin-bottom:12px;position:relative;z-index:1;
+}
+.banner h1 .accent{color:var(--magenta);text-shadow:0 0 15px var(--magenta)}
+.banner p{font-size:1em;color:var(--text2);margin-bottom:20px;position:relative;z-index:1;line-height:1.5}
+.banner-cta{
+  display:inline-block;padding:12px 28px;
+  background:transparent;color:var(--cyan);
+  border:2px solid var(--cyan);border-radius:4px;
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:.9em;
+  text-decoration:none;letter-spacing:2px;
+  transition:.3s;position:relative;z-index:1;
+  box-shadow:0 0 15px rgba(0,240,255,.3);
+}
+.banner-cta:active{background:var(--cyan);color:#000}
+
+.search-section{margin:20px 4%;position:relative;z-index:1}
+.search-box{position:relative}
+.search-box input{
+  width:100%;padding:14px 50px 14px 18px;
+  background:var(--card);color:var(--text);
+  border:2px solid var(--border);border-radius:4px;
+  font-family:'Rajdhani',sans-serif;font-size:1em;
+  transition:.3s;
+}
+.search-box input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 15px rgba(0,240,255,.3)}
+.search-box input::placeholder{color:var(--text2)}
+.search-icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2em;color:var(--cyan)}
+
+.features{margin:25px 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.feature-card{
+  background:var(--card);padding:18px 10px;
+  border:1px solid var(--border);border-radius:4px;
+  text-align:center;transition:.3s;
+  border-top:3px solid var(--cyan);
+}
+.feature-card:active{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 5px 20px rgba(0,240,255,.2)}
+.feature-icon{font-size:1.8em;margin-bottom:8px}
+.feature-text h3{font-family:'Orbitron',sans-serif;font-size:.75em;color:var(--cyan);font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.feature-text p{font-size:.7em;color:var(--text2)}
+
+.section-title{margin:30px 4% 15px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.section-title h2{font-family:'Orbitron',sans-serif;font-size:1.1em;color:var(--text);letter-spacing:2px;display:flex;align-items:center;gap:10px}
+.section-title h2::before{content:'';width:4px;height:24px;background:linear-gradient(180deg,var(--cyan),var(--magenta));border-radius:2px}
+.section-title a{color:var(--cyan);text-decoration:none;font-weight:600;font-size:.85em;letter-spacing:1px}
+
+.games-grid{margin:0 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.game-card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:12px 6px;text-align:center;cursor:pointer;transition:.3s;
+  position:relative;overflow:hidden;
+}
+.game-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--magenta));
+  transform:scaleX(0);transition:.3s;transform-origin:left;
+}
+.game-card:active{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 5px 20px rgba(0,240,255,.2)}
+.game-card:active::before{transform:scaleX(1)}
+.game-icon{
+  width:55px;height:55px;margin:0 auto 8px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  border-radius:4px;display:flex;align-items:center;justify-content:center;
+  font-size:1.8em;box-shadow:0 0 15px rgba(0,240,255,.3);
+}
+.game-card:nth-child(3n) .game-icon{background:linear-gradient(135deg,var(--magenta),var(--yellow))}
+.game-card:nth-child(3n+1) .game-icon{background:linear-gradient(135deg,var(--cyan),#0080ff)}
+.game-name{font-size:.75em;font-weight:600;color:var(--text);line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.game-tag{display:inline-block;margin-top:4px;padding:2px 8px;background:var(--magenta);color:#fff;border-radius:2px;font-size:.6em;font-weight:700;letter-spacing:1px;box-shadow:0 0 10px var(--magenta)}
+
+footer{background:var(--bg2);border-top:2px solid var(--border);padding:30px 4% 20px;margin-top:40px;position:relative;z-index:1}
+.footer-content{display:grid;grid-template-columns:1fr;gap:25px;margin-bottom:25px}
+.footer-col h4{font-family:'Orbitron',sans-serif;color:var(--cyan);margin-bottom:12px;font-size:.95em;letter-spacing:2px}
+.footer-col p,.footer-col a{color:var(--text2);font-size:.85em;line-height:1.9;text-decoration:none;display:block}
+.footer-col a:active{color:var(--cyan)}
+.footer-bottom{text-align:center;padding-top:18px;border-top:1px solid var(--border);color:var(--text2);font-size:.8em}
+
+.wa-float{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(37,211,102,.5);z-index:99;text-decoration:none;transition:.3s}
+.wa-float:active{transform:scale(.9)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;justify-content:center;align-items:flex-start;padding:0;overflow-y:auto;backdrop-filter:blur(5px)}
+.modal.active{display:flex}
+.modal-content{background:var(--bg2);border:2px solid var(--cyan);border-radius:8px 8px 0 0;padding:25px 20px 30px;width:100%;max-width:600px;min-height:100vh;position:relative;margin-top:auto;box-shadow:0 0 30px rgba(0,240,255,.2)}
+.modal-close{position:absolute;top:15px;right:18px;font-size:1.8em;color:var(--text2);cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;transition:.3s}
+.modal-close:active{background:var(--card);color:var(--cyan)}
+.modal h2{font-family:'Orbitron',sans-serif;color:var(--cyan);margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--border);font-size:1.2em;letter-spacing:2px;padding-right:40px}
+.form-group{margin-bottom:14px}
+.form-group label{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:var(--text);font-weight:600;font-size:.9em;letter-spacing:1px}
+.form-group input{width:100%;padding:13px 14px;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:4px;font-family:'Rajdhani',sans-serif;font-size:1em;transition:.3s}
+.form-group input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 10px rgba(0,240,255,.3)}
+.form-group input::placeholder{color:var(--text2)}
+.label-section{color:var(--text);font-weight:600;font-size:.9em;display:flex;align-items:center;gap:6px;margin:15px 0 10px;letter-spacing:1px}
+
+.diamond-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.diamond-opt{
+  display:flex;align-items:center;gap:8px;padding:10px;
+  background:var(--card);border:2px solid var(--border);border-radius:4px;
+  cursor:pointer;transition:.3s;
+}
+.diamond-opt:active{border-color:var(--cyan);transform:scale(.98)}
+.diamond-opt.selected{background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(255,0,110,.2));border-color:var(--cyan);box-shadow:0 0 15px rgba(0,240,255,.3)}
+.coin-box{width:38px;height:38px;background:var(--bg);border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.2em;flex-shrink:0}
+.diamond-opt.selected .coin-box{border-color:var(--cyan)}
+.item-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.diamond-opt .amount{font-weight:700;font-size:.85em;color:var(--text)}
+.diamond-opt .price{font-size:.78em;color:var(--text2)}
+.diamond-opt.selected .price{color:var(--cyan)}
+
+.payment-methods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.pay-method{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--card);border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:.3s}
+.pay-method:active{border-color:var(--cyan);transform:scale(.98)}
+.pay-method.selected{background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(255,0,110,.2));border-color:var(--cyan);box-shadow:0 0 15px rgba(0,240,255,.3)}
+.pay-logo{width:44px;height:44px;background:var(--bg);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.5em;border:1px solid var(--border)}
+.pay-name{font-size:.78em;font-weight:600;color:var(--text)}
+
+.btn{
+  position:static;
+  width:100%;
+  max-width:100%;
+  padding:15px;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  border:none;
+  border-radius:4px;
+  color:#000;
+  font-family:'Orbitron',sans-serif;
+  font-weight:700;
+  font-size:.95em;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 0 20px rgba(0,240,255,.5);
+  letter-spacing:2px;
+  margin-top:20px;
+}
+.btn:active{transform:scale(.97);opacity:.9}
+
+.faq-item{background:var(--card);padding:14px 16px;margin:10px 0;border-radius:4px;border-left:4px solid var(--cyan)}
+.faq-item h4{color:var(--cyan);margin-bottom:6px;font-size:.95em;letter-spacing:1px}
+.faq-item p{color:var(--text2);font-size:.85em;line-height:1.6}
+
+.error-input{border-color:var(--magenta) !important;background:rgba(255,0,110,.1) !important;box-shadow:0 0 10px rgba(255,0,110,.3) !important;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.success-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:400;justify-content:center;align-items:center;padding:20px;backdrop-filter:blur(5px)}
+.success-overlay.active{display:flex}
+.success-modal{background:var(--bg2);border:2px solid var(--cyan);border-radius:8px;padding:30px 25px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(0,240,255,.3);animation:popIn .4s}
+@keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.success-icon{width:80px;height:80px;margin:0 auto 15px;background:linear-gradient(135deg,var(--cyan),var(--magenta));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5em;color:#000;font-weight:900;box-shadow:0 0 30px var(--cyan)}
+.success-modal h3{font-family:'Orbitron',sans-serif;color:var(--cyan);font-size:1.4em;margin-bottom:8px;letter-spacing:2px}
+.success-modal .success-sub{color:var(--text2);font-size:.85em;margin-bottom:20px}
+.success-details{background:var(--card);border-radius:4px;padding:15px;text-align:left;margin-bottom:20px;border:1px solid var(--border)}
+.success-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:.85em;border-bottom:1px solid var(--border)}
+.success-row:last-child{border-bottom:none}
+.success-row .label{color:var(--text2)}
+.success-row .value{color:var(--text);font-weight:600;text-align:right;max-width:65%}
+.success-row .value.order-id{color:var(--cyan);font-weight:700;display:flex;align-items:center;justify-content:flex-end;gap:6px;word-break:break-all}
+.copy-btn{border:none;background:var(--card);color:var(--cyan);width:30px;height:30px;border-radius:4px;font-size:.9em;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;transition:.2s;border:1px solid var(--border)}
+.copy-btn:active{transform:scale(.85)}
+.copy-btn.copied{background:#25D366;color:#fff;border-color:#25D366}
+.btn-success-close{width:100%;padding:14px;background:linear-gradient(135deg,var(--cyan),var(--magenta));border:none;border-radius:4px;color:#000;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95em;cursor:pointer;box-shadow:0 0 20px rgba(0,240,255,.5);letter-spacing:2px}
+
+@media(min-width:768px){
+  .logo-text{font-size:1.2em}
+  header{padding:15px 5%}
+  .banner{padding:60px 40px}
+  .banner h1{font-size:2.5em}
+  .games-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  .game-icon{width:65px;height:65px;font-size:2em}
+  .footer-content{grid-template-columns:repeat(2,1fr)}
+  .modal-content{border-radius:8px;min-height:auto;margin:auto;max-height:90vh;overflow-y:auto;padding-bottom:20px}
+  .modal{align-items:center;padding:20px}
+  .diamond-options{grid-template-columns:repeat(3,1fr)}
+  .payment-methods{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1024px){
+  .nav-desktop{display:flex}
+  .hamburger{display:none}
+  .games-grid{grid-template-columns:repeat(6,1fr);gap:15px}
+  .game-icon{width:75px;height:75px;font-size:2.2em}
+  .footer-content{grid-template-columns:repeat(4,1fr)}
+  .diamond-options{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">CP</div>
+    <div class="logo-text">CONTOH PENGERJAAN</div>
+  </div>
+  <nav class="nav-desktop">
+    <a href="#" onclick="showHome()">BERANDA</a>
+    <a href="#" onclick="openModal('checkModal')">CEK PESANAN</a>
+    <a href="#" onclick="openModal('orderModal')">CARA ORDER</a>
+    <a href="#" onclick="openModal('faqModal')">FAQ</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <span class="close-menu" onclick="toggleMenu()">✕</span>
+  <a href="#" onclick="showHome();toggleMenu()">🏠 BERANDA</a>
+  <a href="#" onclick="openModal('checkModal');toggleMenu()">🔍 CEK PESANAN</a>
+  <a href="#" onclick="openModal('orderModal');toggleMenu()">📖 CARA ORDER</a>
+  <a href="#" onclick="openModal('faqModal');toggleMenu()">❓ FAQ</a>
+</div>
+
+<div class="banner">
+  <h1>TOP UP GAME <span class="accent">TERMURAH</span> & TERPERCAYA</h1>
+  <p>Proses cepat, aman, dan tersedia 24 jam. Ribuan gamer sudah percaya!</p>
+  <a href="#games" class="banner-cta">MULAI TOP UP →</a>
+</div>
+
+<div class="search-section">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari game favoritmu..." oninput="searchGame()">
+    <span class="search-icon">🔍</span>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-text"><h3>PROSES INSTAN</h3><p>Diamond masuk 1-5 menit</p></div></div>
+  <div class="feature-card"><div class="feature-icon">💰</div><div class="feature-text"><h3>HARGA TERMURAH</h3><p>Dijamin lebih murah</p></div></div>
+  <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-text"><h3>100% AMAN</h3><p>Transaksi terpercaya</p></div></div>
+</div>
+
+<div class="section-title" id="games"><h2>GAME POPULER</h2><a href="#">LIHAT SEMUA →</a></div>
+<div class="games-grid" id="gamesGrid"></div>
+
+<div class="modal" id="topupModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('topupModal')">✕</span>
+    <h2 id="topupTitle">TOP UP</h2>
+    <div class="form-group"><label>🆔 ID PEMAIN *</label><input type="text" id="playerId" placeholder="Masukkan ID Pemain" autocomplete="off"></div>
+    <div class="form-group" id="serverGroup" style="display:none"><label>🖥️ ID SERVER *</label><input type="text" id="serverId" placeholder="Masukkan ID Server" autocomplete="off"></div>
+    <div class="label-section">💎 PILIH NOMINAL:</div>
+    <div class="diamond-options" id="diamondOptions"></div>
+    <div class="form-group"><label>✉️ EMAIL *</label><input type="email" id="emailInput" placeholder="contoh@email.com" autocomplete="email"></div>
+    <div class="form-group"><label>📱 NOMOR WHATSAPP *</label><input type="tel" id="waNumber" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
+    <div class="label-section">💳 METODE PEMBAYARAN:</div>
+    <div class="payment-methods" id="paySection"></div>
+    <button class="btn" onclick="processOrder()">BAYAR SEKARANG</button>
+  </div>
+</div>
+
+<div class="modal" id="checkModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('checkModal')">✕</span>
+    <h2>CEK PESANAN</h2>
+    <div class="form-group"><label>🔎 NOMOR PESANAN</label><input type="text" id="orderIdCheck" placeholder="Masukkan nomor pesanan" autocomplete="off"></div>
+    <button class="btn" onclick="checkOrder()">CEK PESANAN</button>
+    <div id="checkResult" style="margin-top:20px"></div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('orderModal')">✕</span>
+    <h2>CARA ORDER</h2>
+    <div class="faq-item"><h4>1. PILIH GAME</h4><p>Pilih game yang ingin di top up dari daftar game.</p></div>
+    <div class="faq-item"><h4>2. MASUKKAN ID</h4><p>Masukkan ID Pemain (dan ID Server jika diperlukan).</p></div>
+    <div class="faq-item"><h4>3. PILIH NOMINAL</h4><p>Pilih nominal diamond/UC/VP yang diinginkan.</p></div>
+    <div class="faq-item"><h4>4. ISI KONTAK</h4><p>Masukkan Email dan Nomor WhatsApp untuk bukti pembayaran.</p></div>
+    <div class="faq-item"><h4>5. PILIH PEMBAYARAN & BAYAR</h4><p>Lakukan pembayaran, sistem otomatis memproses.</p></div>
+    <div class="faq-item"><h4>6. SELESAI</h4><p>Diamond masuk 1-5 menit.</p></div>
+  </div>
+</div>
+
+<div class="modal" id="faqModal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal('faqModal')">✕</span>
+    <h2>FAQ</h2>
+    <div class="faq-item"><h4>APAKAH AMAN?</h4><p>100% aman! Metode resmi & dipercaya ribuan gamer.</p></div>
+    <div class="faq-item"><h4>BERAPA LAMA PROSES?</h4><p>Otomatis 1-5 menit setelah pembayaran berhasil.</p></div>
+    <div class="faq-item"><h4>PERLU LOGIN AKUN?</h4><p>TIDAK! Cukup ID Pemain.</p></div>
+    <div class="faq-item"><h4>METODE PEMBAYARAN?</h4><p>DANA, OVO, GoPay, ShopeePay, QRIS, Transfer, Pulsa.</p></div>
+  </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">✓</div>
+    <h3>PESANAN BERHASIL!</h3>
+    <p class="success-sub">Silakan lakukan pembayaran sesuai metode yang dipilih</p>
+    <div class="success-details" id="successDetails"></div>
+    <button class="btn-success-close" onclick="closeSuccessModal()">MENGERTI</button>
+  </div>
+</div>
+
+<a href="https://wa.me/6281376947079" target="_blank" class="wa-float" title="Chat Admin">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-col"><h4>CONTOH PENGERJAAN</h4><p>Platform top up game termurah dan terpercaya di Indonesia.</p></div>
+    <div class="footer-col"><h4>MENU</h4><a href="#" onclick="showHome()">Beranda</a><a href="#" onclick="openModal('checkModal')">Cek Pesanan</a><a href="#" onclick="openModal('orderModal')">Cara Order</a><a href="#" onclick="openModal('faqModal')">FAQ</a></div>
+    <div class="footer-col"><h4>KONTAK</h4><p>📱 Custom No WhatsApp</p><p>📧 emailkamu@gmail.com</p><p>🕐 24 Jam Online</p></div>
+    <div class="footer-col"><h4>IKUTI KAMI</h4><a href="#">📘 Facebook</a><a href="#">📷 Instagram</a><a href="#">🎵 TikTok</a><a href="#">💬 Telegram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© All rights reserved. CONTOH PENGERJAAN</p></div>
+</footer>
+
+<script>
+const games=[
+  {name:"Mobile Legends",emoji:"⚔️",icon:"💎",unit:" Diamond",tag:"HOT",srv:true,start:5,r:1.32,br:500},
+  {name:"Free Fire",emoji:"🔥",icon:"💎",unit:" Diamond",tag:"HOT",srv:false,start:5,r:1.32,br:300},
+  {name:"PUBG Mobile",emoji:"🎯",icon:"🪙",unit:" UC",tag:"HOT",srv:false,start:25,r:1.28,br:280},
+  {name:"Valorant",emoji:"💥",icon:"💠",unit:" VP",tag:"NEW",srv:false,start:50,r:1.3,br:140},
+  {name:"Genshin Impact",emoji:"🌟",icon:"💠",unit:" Crystal",srv:true,start:30,r:1.3,br:283},
+  {name:"Honkai Star Rail",emoji:"🚂",icon:"💠",unit:" Shard",srv:true,start:30,r:1.3,br:283},
+  {name:"Call of Duty Mobile",emoji:"🔫",icon:"🪙",unit:" CP",srv:false,start:30,r:1.28,br:266},
+  {name:"Arena of Valor",emoji:"🛡️",icon:"🎫",unit:" Voucher",srv:false,start:10,r:1.3,br:300},
+  {name:"Wild Rift",emoji:"🏆",icon:"💠",unit:" Wild Core",srv:false,start:25,r:1.28,br:300},
+  {name:"Zenless Zone Zero",emoji:"⚡",icon:"💠",unit:" Polychrome",tag:"NEW",srv:true,start:30,r:1.3,br:283},
+  {name:"Wuthering Waves",emoji:"🌊",icon:"💠",unit:" Lunite",tag:"NEW",srv:true,start:30,r:1.3,br:283},
+  {name:"Honkai Impact 3rd",emoji:"🌸",icon:"💠",unit:" Crystal",srv:false,start:30,r:1.3,br:283},
+  {name:"Clash of Clans",emoji:"🛖",icon:"💎",unit:" Gems",srv:false,start:30,r:1.3,br:266},
+  {name:"Clash Royale",emoji:"👑",icon:"💎",unit:" Gems",srv:false,start:30,r:1.3,br:266},
+  {name:"Roblox",emoji:"🧱",icon:"💰",unit:" Robux",srv:false,start:25,r:1.3,br:260},
+  {name:"Stumble Guys",emoji:"🏃",icon:"💎",unit:" Gems",srv:false,start:25,r:1.3,br:260},
+  {name:"Minecraft",emoji:"⛏️",icon:"🟩",unit:" Minecoin",srv:false,start:100,r:1.3,br:130},
+  {name:"Fortnite",emoji:"🏗️",icon:"🪙",unit:" V-Bucks",srv:false,start:500,r:1.25,br:120},
+  {name:"Arknights",emoji:"🗼",icon:"💠",unit:" Originium",srv:false,start:1000,r:1.2,br:150},
+  {name:"Point Blank",emoji:"🎖️",icon:"💵",unit:" Cash",srv:false,start:1000,r:1.2,br:5.5},
+  {name:"Super Sus",emoji:"🕵️",icon:"⭐",unit:" Star",srv:false,start:20,r:1.3,br:300},
+  {name:"Delta Force",emoji:"🪖",icon:"🪙",unit:" Credits",tag:"NEW",srv:false,start:20,r:1.3,br:300},
+  {name:"Blue Archive",emoji:"🎓",icon:"💠",unit:" Pyramid",srv:false,start:1000,r:1.2,br:300},
+  {name:"Lords Mobile",emoji:"🏰",icon:"💎",unit:" Gem",srv:false,start:1000,r:1.2,br:100},
+  {name:"Rise of Kingdoms",emoji:"🗺️",icon:"💎",unit:" Gem",srv:false,start:1000,r:1.2,br:100},
+  {name:"Speed Drifters",emoji:"🏎️",icon:"💳",unit:" Card",srv:false,start:1000,r:1.2,br:300},
+  {name:"Dragon Nest M",emoji:"🐉",icon:"🪙",unit:" Lion Coin",srv:false,start:1000,r:1.2,br:300},
+  {name:"Ragnarok Origin",emoji:"🐱",icon:"💠",unit:" Crystal",srv:false,start:1000,r:1.2,br:300},
+  {name:"Higgs Domino",emoji:"🎰",icon:"🎴",unit:"M Chip",tag:"HOT",srv:true,start:500,r:1.25,br:15},
+  {name:"AFK Arena",emoji:"🏹",icon:"💠",unit:" Diamond",srv:false,start:50,r:1.3,br:200}
+];
+
+const paymentMethods=[
+  {name:'DANA',emoji:'💙'},{name:'OVO',emoji:'💜'},{name:'GoPay',emoji:'💚'},{name:'ShopeePay',emoji:'🧡'},
+  {name:'QRIS',emoji:'📱'},{name:'BCA',emoji:'🏦'},{name:'BRI',emoji:'🏦'},{name:'Pulsa',emoji:'📞'}
+];
+
+function buildPrices(g){
+  const arr=[];
+  for(let i=0;i<30;i++){
+    const nominal=Math.round(g.start*Math.pow(g.r,i));
+    const price=Math.round(nominal*g.br);
+    arr.push({a:nominal+g.unit,p:price.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')});
+  }
+  return arr;
+}
+
+function renderPayments(){
+  const sec=document.getElementById('paySection');sec.innerHTML='';
+  paymentMethods.forEach(pm=>{
+    const d=document.createElement('div');d.className='pay-method';
+    d.innerHTML='<div class="pay-logo">'+pm.emoji+'</div><span class="pay-name">'+pm.name+'</span>';
+    d.onclick=()=>selectPay(d,pm.name);sec.appendChild(d);
+  });
+}
+renderPayments();
+
+const grid=document.getElementById('gamesGrid');
+function renderGames(list){
+  grid.innerHTML='';
+  list.forEach(g=>{
+    const idx=games.indexOf(g);
+    const card=document.createElement('div');card.className='game-card';
+    card.innerHTML='<div class="game-icon">'+g.emoji+'</div><div class="game-name">'+g.name+'</div>'+(g.tag?'<div class="game-tag">'+g.tag+'</div>':'');
+    card.onclick=()=>openTopup(idx);grid.appendChild(card);
+  });
+}
+renderGames(games);
+
+function searchGame(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  renderGames(games.filter(g=>g.name.toLowerCase().includes(q)));
+}
+
+let currentGame=null,selectedDiamond=null,selectedPayment=null;
+
+document.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT'){setTimeout(()=>e.target.scrollIntoView({behavior:'smooth',block:'center'}),300);}});
+
+function openTopup(idx){
+  currentGame=games[idx];selectedDiamond=null;selectedPayment=null;
+  document.getElementById('topupTitle').textContent='TOP UP '+currentGame.name.toUpperCase();
+  const pid=document.getElementById('playerId'),sid=document.getElementById('serverId'),em=document.getElementById('emailInput'),wa=document.getElementById('waNumber');
+  pid.value='';sid.value='';em.value='';wa.value='';
+  [pid,sid,em,wa].forEach(el=>el.classList.remove('error-input'));
+  document.getElementById('serverGroup').style.display=currentGame.srv?'block':'none';
+  const opts=document.getElementById('diamondOptions');opts.innerHTML='';
+  buildPrices(currentGame).forEach(p=>{
+    const d=document.createElement('div');d.className='diamond-opt';
+    d.innerHTML='<div class="coin-box">'+currentGame.icon+'</div><div class="item-info"><div class="amount">'+p.a+'</div><div class="price">Rp '+p.p+'</div></div>';
+    d.onclick=()=>{document.querySelectorAll('.diamond-opt').forEach(x=>x.classList.remove('selected'));d.classList.add('selected');selectedDiamond=p;setTimeout(()=>{const s=document.getElementById('paySection');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});},100);};
+    opts.appendChild(d);
+  });
+  document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('selected'));
+  openModal('topupModal');
+}
+
+function selectPay(el,method){document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selectedPayment=method;}
+
+function generateOrderId(){const d=new Date();const r=Math.floor(Math.random()*100000).toString().padStart(5,'0');return 'CP'+d.getFullYear()+(d.getMonth()+1).toString().padStart(2,'0')+d.getDate().toString().padStart(2,'0')+d.getHours().toString().padStart(2,'0')+d.getMinutes().toString().padStart(2,'0')+r;}
+
+function copyOrderId(text,btn){
+  const done=()=>{const o=btn.innerHTML;btn.innerHTML='✓';btn.classList.add('copied');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied');},1800);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));}else fallbackCopy(text,done);
+}
+function fallbackCopy(text,cb){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.top='-9999px';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);cb();}
+
+function showSuccessModal(o){
+  document.getElementById('successDetails').innerHTML=
+    '<div class="success-row"><span class="label">NO. PESANAN</span><span class="value order-id">'+o.orderId+'<button class="copy-btn" onclick="copyOrderId(\''+o.orderId+'\',this)" title="Salin">📋</button></span></div>'+
+    '<div class="success-row"><span class="label">GAME</span><span class="value">'+o.game+'</span></div>'+
+    '<div class="success-row"><span class="label">ITEM</span><span class="value">'+o.item+'</span></div>'+
+    '<div class="success-row"><span class="label">HARGA</span><span class="value" style="color:var(--cyan)">Rp '+o.price+'</span></div>'+
+    '<div class="success-row"><span class="label">EMAIL</span><span class="value">'+o.email+'</span></div>'+
+    '<div class="success-row"><span class="label">WHATSAPP</span><span class="value">'+o.wa+'</span></div>'+
+    '<div class="success-row"><span class="label">METODE</span><span class="value">'+o.payment+'</span></div>';
+  document.getElementById('successOverlay').classList.add('active');
+}
+function closeSuccessModal(){document.getElementById('successOverlay').classList.remove('active');closeModal('topupModal');}
+
+function processOrder(){
+  const pid=document.getElementById('playerId'),sid=document.getElementById('serverId'),em=document.getElementById('emailInput'),wa=document.getElementById('waNumber');
+  [pid,sid,em,wa].forEach(el=>el.classList.remove('error-input'));
+  let ok=true,first=null;
+  if(!pid.value.trim()){pid.classList.add('error-input');ok=false;if(!first)first=pid;}
+  if(currentGame.srv&&!sid.value.trim()){sid.classList.add('error-input');ok=false;if(!first)first=sid;}
+  if(!em.value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){em.classList.add('error-input');ok=false;if(!first)first=em;}
+  if(!wa.value.trim()||wa.value.length<10){wa.classList.add('error-input');ok=false;if(!first)first=wa;}
+  if(!ok){const m=document.getElementById('topupModal');m.scrollTo({top:0,behavior:'smooth'});if(first)setTimeout(()=>first.scrollIntoView({behavior:'smooth',block:'center'}),300);return;}
+  if(!selectedDiamond)return alert('Pilih nominal terlebih dahulu!');
+  if(!selectedPayment)return alert('Pilih metode pembayaran!');
+  const orderId=generateOrderId();
+  const orderData={orderId,game:currentGame.name,playerId:pid.value,serverId:sid.value||'-',email:em.value,wa:wa.value,item:selectedDiamond.a,price:selectedDiamond.p,payment:selectedPayment,status:'Menunggu Pembayaran',time:new Date().toLocaleString('id-ID')};
+  let orders=JSON.parse(localStorage.getItem('demoOrders')||'[]');orders.push(orderData);localStorage.setItem('demoOrders',JSON.stringify(orders));
+  showSuccessModal(orderData);
+}
+
+function checkOrder(){
+  const id=document.getElementById('orderIdCheck').value.trim(),res=document.getElementById('checkResult');
+  if(!id){res.innerHTML='<p style="color:var(--magenta)">Masukkan nomor pesanan!</p>';return;}
+  const orders=JSON.parse(localStorage.getItem('demoOrders')||'[]');const o=orders.find(x=>x.orderId===id);
+  if(!o){res.innerHTML='<p style="color:var(--magenta)">❌ Pesanan tidak ditemukan!</p>';return;}
+  res.innerHTML='<div class="faq-item"><h4>✅ PESANAN DITEMUKAN</h4><p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>No:</b> '+o.orderId+' <button class="copy-btn" onclick="copyOrderId(\''+o.orderId+'\',this)">📋</button></p><p><b>Game:</b> '+o.game+'</p><p><b>Item:</b> '+o.item+'</p><p><b>Harga:</b> Rp '+o.price+'</p><p><b>Status:</b> <span style="color:var(--cyan);font-weight:600">'+o.status+'</span></p></div>';
+}
+
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('menuOverlay').classList.toggle('active');}
+function openModal(id){document.getElementById(id).classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('active');document.body.style.overflow='';}
+function showHome(){window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){m.classList.remove('active');document.body.style.overflow='';}}));
+</script>
+</body>
+</html>
